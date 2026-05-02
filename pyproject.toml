@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flo-quickstart-fastapi"
+version = "0.1.0"
+description = "Mint a tokenized US equity through the Flo API in under 100 lines of FastAPI."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Flo Finance, Inc." }]
+keywords = ["flo", "tokenization", "fintech", "rwa", "fastapi"]
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.32.0",
+  "httpx>=0.27.2",
+  "python-dotenv>=1.0.1",
+  "pydantic>=2.9.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "httpx>=0.27.2"]
+
+[project.urls]
+Homepage = "https://flo.finance"
+Documentation = "https://flo.finance/docs"
+Source = "https://github.com/flo-finance/flo-quickstart-fastapi"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
